@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MotivationalDiaryApp());
+
+class MotivationalDiaryApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Motivational Diary',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: DailyQuotePage(),
+    );
+  }
+}
+
+class DailyQuotePage extends StatefulWidget {
+  @override
+  _DailyQuotePageState createState() => _DailyQuotePageState();
+}
+
+class _DailyQuotePageState extends State<DailyQuotePage> {
+  final List<String> quotes = [
+    "The best way to get started is to quit talking and begin doing.",
+    "Don't let yesterday take up too much of today.",
+    "It's not whether you get knocked down, it's whether you get up.",
+    "If you are working on something exciting, it will keep you motivated.",
+    "Success is not in what you have, but who you are.",
+  ];
+
+  int currentIndex = 0;
+
+  void nextQuote() {
+    setState(() {
+      currentIndex = (currentIndex + 1) % quotes.length;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Motivational Diary'),
+      ),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Today\'s Quote:',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 20),
+              Card(
+                elevation: 4,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Text(
+                    quotes[currentIndex],
+                    style: TextStyle(fontSize: 20, fontStyle: FontStyle.italic),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ),
+              SizedBox(height: 30),
+              ElevatedButton(
+                onPressed: nextQuote,
+                child: Text('Next Quote'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
